@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>逐鹿中原 · 黄巾营寨</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+  <script defer src="checks.js"></script>
+  <script defer src="field.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="identity">
+    <svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M1 1H33V30L17 37 1 30Z" fill="#a63824"/><path d="M5 8L13 16 17 28 21 16 29 8M5 15L13 19M29 15L21 19M12 6V15M22 6V15" stroke="#fff5db" fill="none" stroke-width="2.2"/></svg>
+    <h1>逐鹿中原</h1><span class="version">灰模 0.1</span>
+  </div>
+  <div class="actions"><span id="mode"></span><button id="audio">音效开</button><button id="pause">暂停 Esc</button></div>
+</header>
+<main>
+  <section id="play" aria-label="游戏">
+    <div id="field">
+      <canvas id="screen" aria-label="黄巾营寨战场">请使用支持 Canvas 的浏览器。</canvas>
+      <div class="objective"><small>冀州　/　黄巾营寨</small><strong id="target">击败黄巾守将</strong></div>
+      <div id="clock"></div>
+      <div id="boss" hidden><span>黄巾守将</span><div><i></i></div></div>
+      <div id="notice" role="status" hidden></div>
+      <div id="overlay" hidden></div>
+    </div>
+    <div class="hud">
+      <div class="vitals">
+        <div><b>气血</b><span id="hp"></span><i id="hpBar"></i></div>
+        <div><b>法力</b><span id="mp"></span><i id="mpBar"></i></div>
+      </div>
+      <div id="keys" aria-label="技能快捷键"></div>
+      <button id="bag">背包 <kbd>B</kbd></button>
+    </div>
+    <div class="hints"><span>左键点地移动，按住敌人连攻</span><span id="rightHelp">右键撤离</span><span id="aimHelp">鼠标瞄准，Q 放火矢</span><span id="res"></span></div>
+  </section>
+  <aside>
+      <nav><button data-tab="debug" class="chosen">测试台</button><button data-tab="atlas">征战地图</button><button data-tab="skills">技能石</button><button data-tab="items">装备</button></nav>
+    <section id="debug">
+      <div class="line"><h2>快速场景</h2><span id="seed"></span></div>
+      <div id="scenes"></div>
+      <div class="line controls"><button data-action="step 20">+ 1 帧</button><button data-action="step 1000">+ 1 秒</button><button id="normal">返回正常局</button></div>
+      <div id="quick"></div>
+      <div class="line"><h2>自动测试</h2><button class="link" id="copy">复制状态</button></div>
+      <button id="test" class="strong">运行全部自检</button>
+      <div id="report" role="status">场景独立运行，测试不会覆盖角色存档。</div>
+      <div class="terminal">
+        <div class="line"><h2>控制台</h2><button id="help">命令表</button></div>
+        <div id="log" aria-live="off"></div>
+        <form id="shell"><label for="command">›</label><input id="command" spellcheck="false" autocomplete="off" placeholder="如 scene boss 42"><button>执行</button></form>
+      </div>
+    </section>
+    <section id="panel" hidden></section>
+  </aside>
+</main>
+<dialog id="details"><div class="line"><h2 id="dialogTitle"></h2><button id="close">关闭</button></div><pre id="detailText"></pre></dialog>
+</body>
+</html>

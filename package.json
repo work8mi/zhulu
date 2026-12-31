@@ -1,0 +1,6 @@
+{
+  "name": "zhulu-greybox",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {"test": "node test/greybox.test.js", "check": "node cli.js test", "properties": "node property-tests.js", "perf": "node perf.js", "verify": "npm run test && npm run properties && npm run check", "play": "node cli.js"}
+}
